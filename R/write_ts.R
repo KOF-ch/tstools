@@ -108,6 +108,13 @@ write_ts <- function(tl,
         dates <- time(tsmat)
         freq <- frequency(tl[[1]])
 
+        if (is.null(dim(tsmat))) {
+          tsmat <- as.matrix(tsmat)
+        }
+        if (nTs == 1 && ncol(tsmat) == 1) {
+          colnames(tsmat) <- names(tl)
+        }
+
         tsdf <- as.data.table(tsmat)
         tsdf[, t := dates]
         dates_formatted <- formatNumericDate(dates, freq, date_format)
